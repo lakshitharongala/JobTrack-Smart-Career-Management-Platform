@@ -90,7 +90,8 @@ const emptyForm = {
 
 }
 
-const API_URL = 'http://localhost:8084/api/applications'
+const API_BASE_URL = (import.meta.env.VITE_API_URL || 'http://localhost:8084').replace(/\/$/, '')
+const API_URL = `${API_BASE_URL}/api/applications`
 
 function parseApiArray(value, fallback = []) {
   if (Array.isArray(value)) return value.length ? value : fallback
@@ -741,7 +742,7 @@ function App() {
             }
 
             try {
-              const response = await fetch('http://localhost:8084/api/auth/register', {
+              const response = await fetch(`${API_BASE_URL}/api/auth/register`, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify(registrationData),
@@ -804,7 +805,7 @@ function App() {
               return
             }
             try {
-              const response = await fetch('http://localhost:8084/api/auth/reset-password', {
+              const response = await fetch(`${API_BASE_URL}/api/auth/reset-password`, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ email: resetEmail.trim().toLowerCase(), newPassword: resetNewPassword }),
@@ -843,7 +844,7 @@ function App() {
           <form onSubmit={async (event) => {
             event.preventDefault()
             try {
-              const response = await fetch('http://localhost:8084/api/auth/login', {
+              const response = await fetch(`${API_BASE_URL}/api/auth/login`, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ email: loginEmail.trim().toLowerCase(), password: loginPassword }),

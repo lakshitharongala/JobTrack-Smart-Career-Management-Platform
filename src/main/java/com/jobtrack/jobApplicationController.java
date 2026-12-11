@@ -1,7 +1,12 @@
-
 package com.jobtrack;
 
 import java.util.List;
+import java.util.Map;
+import java.util.ArrayList;
+import java.util.stream.Collectors;
+
+import com.fasterxml.jackson.core.type.TypeReference;
+import com.fasterxml.jackson.databind.ObjectMapper;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.Authentication;
@@ -12,95 +17,111 @@ import org.springframework.web.bind.annotation.*;
 @RequestMapping("/api/applications")
 public class jobApplicationController {
 
-    @Autowired
-    private jobApplicationRepository repository;
+    @Autowired private jobApplicationRepository repository;
+    @Autowired private UserRepository userRepository;
+    @Autowired private ObjectMapper objectMapper;
 
-    @Autowired
-    private UserRepository userRepository;
-
-    // Get the currently logged-in user
     private User getLoggedInUser(Authentication authentication) {
-
         String email = authentication.getName();
-
-        System.out.println("Logged-in email: " + email);
-
         User user = userRepository.findByEmail(email)
-                .orElseThrow(() -> new RuntimeException("User not found!"));
-
-        System.out.println("Logged-in user ID: " + user.getId());
-
+            .orElseThrow(() -> new RuntimeException("User not found!"));
         return user;
     }
 
-    // Get applications belonging to the logged-in user
     @GetMapping
-    public List<jobApplication> getAllApplications(
-            Authentication authentication) {
-
+    public List<ApplicationDTO> getAllApplications(Authentication authentication) {
         User user = getLoggedInUser(authentication);
-
-        return repository.findByUserId(user.getId());
+        return repository.findByUserId(user.getId()).stream()
+            .map(this::toDTO)
+            .collect(Collectors.toList());
     }
 
-    // Add a new application
     @PostMapping
-    public jobApplication addApplication(
-            @RequestBody jobApplication application,
-            Authentication authentication) {
-
+    public ApplicationDTO addApplication(@RequestBody ApplicationDTO dto, Authentication authentication) {
         User user = getLoggedInUser(authentication);
-
+        jobApplication application = new jobApplication();
+        copyToEntity(dto, application);
         application.setUser(user);
-
-        return repository.save(application);
+        return toDTO(repository.save(application));
     }
 
-    // Delete an application only if it belongs to the logged-in user
-    @DeleteMapping("/{id}")
-    public void deleteApplication(
-            @PathVariable Long id,
-            Authentication authentication) {
-
+    @PutMapping("/{id}")
+    public ApplicationDTO updateApplication(@PathVariable Long id, @RequestBody ApplicationDTO dto, Authentication authentication) {
         User user = getLoggedInUser(authentication);
-
         jobApplication existing = repository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Application not found!"));
+            .orElseThrow(() -> new RuntimeException("Application not found!"));
 
-        if (existing.getUser() == null ||
-                !existing.getUser().getId().equals(user.getId())) {
-
+        if (existing.getUser() == null || !existing.getUser().getId().equals(user.getId())) {
             throw new RuntimeException("Access denied!");
         }
 
+        copyToEntity(dto, existing);
+        return toDTO(repository.save(existing));
+    }
+
+    @DeleteMapping("/{id}")
+    public void deleteApplication(@PathVariable Long id, Authentication authentication) {
+        User user = getLoggedInUser(authentication);
+        jobApplication existing = repository.findById(id)
+            .orElseThrow(() -> new RuntimeException("Application not found!"));
+
+        if (existing.getUser() == null || !existing.getUser().getId().equals(user.getId())) {
+            throw new RuntimeException("Access denied!");
+        }
         repository.delete(existing);
     }
 
-    // Update an application only if it belongs to the logged-in user
-    @PutMapping("/{id}")
-    public jobApplication updateApplication(
-            @PathVariable Long id,
-            @RequestBody jobApplication application,
-            Authentication authentication) {
+    private void copyToEntity(ApplicationDTO dto, jobApplication entity) {
+        entity.setCompany(dto.getCompany());
+        entity.setJobTitle(dto.getJobTitle());
+        entity.setLocation(dto.getLocation());
+        entity.setStatus(dto.getStatus());
+        entity.setApplicationDate(dto.getApplicationDate());
+        entity.setJobLink(dto.getJobLink());
+        entity.setFollowUpDate(dto.getFollowUpDate());
+        entity.setFollowUpCompleted(dto.isFollowUpCompleted());
+        entity.setInterviewDate(dto.getInterviewDate());
+        entity.setInterviewTime(dto.getInterviewTime());
+        entity.setInterviewRound(dto.getInterviewRound());
+        entity.setInterviewNotes(dto.getInterviewNotes());
+        entity.setActivityHistoryJson(writeJson(dto.getActivityHistory()));
+        entity.setPreparationChecklistJson(writeJson(dto.getPreparationChecklist()));
+    }
 
-        User user = getLoggedInUser(authentication);
+    private ApplicationDTO toDTO(jobApplication entity) {
+        ApplicationDTO dto = new ApplicationDTO();
+        dto.setId(entity.getId());
+        dto.setCompany(entity.getCompany());
+        dto.setJobTitle(entity.getJobTitle());
+        dto.setLocation(entity.getLocation());
+        dto.setStatus(entity.getStatus());
+        dto.setApplicationDate(entity.getApplicationDate());
+        dto.setJobLink(entity.getJobLink());
+        dto.setFollowUpDate(entity.getFollowUpDate());
+        dto.setFollowUpCompleted(entity.isFollowUpCompleted());
+        dto.setInterviewDate(entity.getInterviewDate());
+        dto.setInterviewTime(entity.getInterviewTime());
+        dto.setInterviewRound(entity.getInterviewRound());
+        dto.setInterviewNotes(entity.getInterviewNotes());
+        dto.setActivityHistory(readJson(entity.getActivityHistoryJson()));
+        dto.setPreparationChecklist(readJson(entity.getPreparationChecklistJson()));
+        return dto;
+    }
 
-        jobApplication existing = repository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Application not found!"));
-
-        if (existing.getUser() == null ||
-                !existing.getUser().getId().equals(user.getId())) {
-
-            throw new RuntimeException("Access denied!");
+    private String writeJson(List<Map<String, Object>> value) {
+        try {
+            return objectMapper.writeValueAsString(value == null ? new ArrayList<>() : value);
+        } catch (Exception exception) {
+            throw new RuntimeException("Could not save application details", exception);
         }
+    }
 
-        existing.setCompany(application.getCompany());
-        existing.setJobTitle(application.getJobTitle());
-        existing.setLocation(application.getLocation());
-        existing.setStatus(application.getStatus());
-        existing.setApplicationDate(application.getApplicationDate());
-        existing.setJobLink(application.getJobLink());
-
-        return repository.save(existing);
+    private List<Map<String, Object>> readJson(String value) {
+        if (value == null || value.isBlank()) return new ArrayList<>();
+        try {
+            return objectMapper.readValue(value, new TypeReference<List<Map<String, Object>>>() {});
+        } catch (Exception exception) {
+            return new ArrayList<>();
+        }
     }
 }

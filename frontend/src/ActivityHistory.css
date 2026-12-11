@@ -1,0 +1,22 @@
+/* Application Activity History */
+.activity-history-section { margin-top: 24px; }
+.activity-company-card { background: #fff; border: 1px solid #e5eaf2; border-radius: 16px; padding: 20px; margin-bottom: 16px; box-shadow: 0 4px 14px rgba(15, 23, 42, .04); }
+.activity-company-heading { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding-bottom: 14px; border-bottom: 1px solid #eef2f7; }
+.activity-company-heading h3 { margin: 0; color: #1e293b; font-size: 18px; }
+.activity-company-heading p { margin: 5px 0 0; color: #64748b; font-size: 13px; }
+.activity-count { background: #eff6ff; color: #2563eb; padding: 6px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; white-space: nowrap; }
+.activity-timeline { margin: 16px 0 8px; }
+.activity-item { display: flex; gap: 12px; position: relative; padding: 0 0 18px; }
+.activity-item:not(:last-child)::before { content: ''; position: absolute; left: 5px; top: 12px; bottom: 0; width: 2px; background: #e2e8f0; }
+.activity-dot { width: 12px; height: 12px; border-radius: 50%; background: #3b82f6; border: 3px solid #dbeafe; flex: 0 0 12px; margin-top: 2px; z-index: 1; }
+.activity-content { flex: 1; min-width: 0; }
+.activity-item-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.activity-item-top strong { color: #334155; font-size: 14px; }
+.activity-item-top time { color: #64748b; font-size: 12px; white-space: nowrap; }
+.activity-content p { color: #64748b; font-size: 13px; margin: 6px 0 0; line-height: 1.5; white-space: pre-wrap; }
+.activity-empty { color: #94a3b8; font-size: 13px; margin: 16px 0; }
+.activity-empty-state { text-align: center; padding: 28px; color: #64748b; background: #f8fafc; border: 1px dashed #cbd5e1; border-radius: 12px; }
+.activity-add-button { margin-top: 12px; border: 1px solid #bfdbfe; background: #eff6ff; color: #2563eb; padding: 8px 12px; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer; }
+.activity-add-button:hover { background: #2563eb; color: white; }
+.activity-form-hint { color: #64748b; font-size: 13px; margin: -6px 0 12px; }
+@media (max-width: 600px) { .activity-company-card { padding: 15px; } .activity-item-top { flex-direction: column; gap: 4px; } .activity-company-heading { align-items: flex-start; } }

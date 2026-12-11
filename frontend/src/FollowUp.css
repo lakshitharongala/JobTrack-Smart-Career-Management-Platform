@@ -1,0 +1,243 @@
+
+/* Follow-up Reminders */
+.follow-up-section {
+  margin-top: 24px;
+}
+
+.follow-up-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.follow-up-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 18px;
+  padding: 18px 20px;
+  border: 1px solid #e2e8f0;
+  border-left: 5px solid #3b82f6;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04);
+}
+
+.follow-up-card.follow-up-overdue {
+  border-left-color: #ef4444;
+}
+
+.follow-up-card.follow-up-today {
+  border-left-color: #f59e0b;
+}
+
+.follow-up-card.follow-up-upcoming {
+  border-left-color: #3b82f6;
+}
+
+.follow-up-info {
+  min-width: 0;
+}
+
+.follow-up-heading {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.follow-up-heading h3 {
+  margin: 0;
+  color: #1e293b;
+  font-size: 16px;
+}
+
+.follow-up-info > p {
+  margin: 5px 0 9px;
+  color: #64748b;
+  font-size: 14px;
+}
+
+.follow-up-date {
+  color: #64748b;
+  font-size: 13px;
+}
+
+.follow-up-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 9px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.follow-up-badge.follow-up-overdue {
+  color: #b91c1c;
+  background: #fee2e2;
+}
+
+.follow-up-badge.follow-up-today {
+  color: #b45309;
+  background: #fef3c7;
+}
+
+.follow-up-badge.follow-up-upcoming {
+  color: #1d4ed8;
+  background: #dbeafe;
+}
+
+.follow-up-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.follow-up-complete-button {
+  border: 0;
+  border-radius: 8px;
+  padding: 9px 12px;
+  color: #fff;
+  background: #16a34a;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.follow-up-complete-button:hover {
+  background: #15803d;
+  transform: translateY(-1px);
+}
+
+.follow-up-empty {
+  padding: 28px 20px;
+  text-align: center;
+  border: 1px dashed #cbd5e1;
+  border-radius: 12px;
+  background: #f8fafc;
+}
+
+.follow-up-empty p {
+  margin: 0 0 6px;
+  color: #334155;
+  font-weight: 700;
+}
+
+.follow-up-empty span {
+  color: #64748b;
+  font-size: 13px;
+}
+
+.follow-up-form-completed {
+  color: #15803d;
+  font-size: 13px;
+  font-weight: 600;
+  margin: 8px 0;
+}
+
+@media (max-width: 640px) {
+  .follow-up-card {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .follow-up-actions {
+    width: 100%;
+  }
+
+  .follow-up-actions button {
+    flex: 1;
+  }
+}
+
+
+/* Follow-up Reminder form — compact layout matching the supplied reference */
+.automatic-follow-up-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 14px 0 8px;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.automatic-follow-up-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 28px;
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  background: #f1f5f9;
+  font-size: 15px;
+}
+
+.automatic-follow-up-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.automatic-follow-up-content h3 {
+  margin: 0 0 3px;
+  color: #334155;
+  font-size: 14px;
+  line-height: 1.35;
+}
+
+.automatic-follow-up-content p {
+  margin: 0 0 8px;
+  color: #64748b;
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.automatic-follow-up-date-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding-top: 7px;
+  border-top: 1px solid #e5e7eb;
+  color: #64748b;
+  font-size: 11px;
+}
+
+.automatic-follow-up-date-row strong {
+  color: #475569;
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.automatic-follow-up-completed,
+.automatic-follow-up-muted {
+  display: inline-block;
+  color: #64748b;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.activity-history-form-divider {
+  margin: 15px 0 10px;
+}
+
+/* Follow-up cards: neutral styling for all categories (no red/orange/blue) */
+.follow-up-card,
+.follow-up-card.follow-up-overdue,
+.follow-up-card.follow-up-today,
+.follow-up-card.follow-up-upcoming {
+  border-left-color: #cbd5e1;
+  background: #ffffff;
+}
+
+.follow-up-badge,
+.follow-up-badge.follow-up-overdue,
+.follow-up-badge.follow-up-today,
+.follow-up-badge.follow-up-upcoming {
+  color: #475569;
+  background: #f1f5f9;
+}

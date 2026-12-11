@@ -1,0 +1,258 @@
+
+/* Application Documents Container */
+.application-documents {
+  margin-top: 20px;
+  padding: 24px;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Header */
+.documents-header {
+  margin-bottom: 20px;
+}
+
+.documents-header h3 {
+  margin: 0 0 8px;
+  font-size: 18px;
+  font-weight: 700;
+  color: #1f2937;
+}
+
+.documents-header p {
+  margin: 0;
+  color: #6b7280;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* Upload Area */
+.documents-upload-area {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 20px;
+  background: #f8fafc;
+  border: 1.5px dashed #cbd5e1;
+  border-radius: 12px;
+  margin-bottom: 20px;
+}
+
+/* Upload Button */
+.documents-upload-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 11px 18px;
+  background: #2563eb;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+  border: none;
+}
+
+.documents-upload-button:hover {
+  background: #1d4ed8;
+  transform: translateY(-1px);
+}
+
+.documents-upload-button:has(input:disabled) {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Upload Hint */
+.documents-upload-hint {
+  display: block;
+  font-size: 12px;
+  color: #64748b;
+  line-height: 1.5;
+}
+
+/* Empty State */
+.documents-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 35px 20px;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+}
+
+.documents-empty-icon {
+  font-size: 36px;
+  margin-bottom: 12px;
+}
+
+.documents-empty p {
+  margin: 0 0 8px;
+  color: #374151;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.documents-empty span {
+  color: #6b7280;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* Loading */
+.documents-loading {
+  text-align: center;
+  color: #64748b;
+  padding: 20px;
+  font-size: 14px;
+}
+
+/* Error */
+.documents-error {
+  padding: 12px 14px;
+  margin-bottom: 15px;
+  color: #b91c1c;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: 8px;
+  font-size: 13px;
+}
+
+/* Documents List */
+.documents-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Individual Document */
+.document-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 15px;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.document-card:hover {
+  border-color: #bfdbfe;
+  box-shadow: 0 3px 10px rgba(37, 99, 235, 0.06);
+}
+
+/* Document Icon */
+.document-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  background: #eff6ff;
+  border-radius: 10px;
+  font-size: 22px;
+}
+
+/* Document Information */
+.document-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.document-info strong {
+  display: block;
+  color: #1f2937;
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 6px;
+  word-break: break-word;
+}
+
+.document-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+  color: #6b7280;
+  font-size: 12px;
+}
+
+/* Document Actions */
+.document-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.document-download-button,
+.document-delete-button {
+  padding: 8px 12px;
+  border: none;
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.document-download-button {
+  background: #eff6ff;
+  color: #2563eb;
+}
+
+.document-download-button:hover {
+  background: #dbeafe;
+}
+
+.document-delete-button {
+  background: #fef2f2;
+  color: #dc2626;
+}
+
+.document-delete-button:hover {
+  background: #fee2e2;
+}
+
+/* Responsive Design */
+@media (max-width: 600px) {
+  .application-documents {
+    padding: 16px;
+  }
+
+  .documents-upload-area {
+    padding: 16px;
+  }
+
+  .document-card {
+    flex-wrap: wrap;
+  }
+
+  .document-info {
+    width: calc(100% - 60px);
+  }
+
+  .document-actions {
+    width: 100%;
+    justify-content: flex-end;
+  }
+
+  .documents-upload-button {
+    width: 100%;
+  }
+}
+
+/* Filename Visibility Fix - ONLY */
+.document-info strong {
+  color: #111827 !important;
+}
